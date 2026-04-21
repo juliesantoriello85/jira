@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jira Import Subtasks"
+  short_description: "Import generated subtasks into Jira"
+  default_prompt: "Use $jira-import-subtasks to reuse the existing `jira/tickets_out/[TICKET-ID]/[TICKET-ID]-subtasks.md`, create only missing Jira subtasks, and update that same local file in place with created Jira keys."

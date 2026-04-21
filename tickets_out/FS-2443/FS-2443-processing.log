@@ -1,0 +1,41 @@
+2026-04-20 10:40:00 - Process started for ticket FS-2443
+Status: COMPLETED
+
+Input source:
+- jira/tickets_in/FS-2443 (initial local stub containing only the Jira URL)
+- Jira issue FS-2443 fetched from Atlassian after authentication
+
+Fetched Jira metadata:
+- Summary: Guide d'achat IA - front
+- Type: Story
+- Priority: Medium
+- Status: EN_COURS
+- Parent: FS-2441 - Guide d'achat X CEL
+- Related backend dependency: FS-2442 - Guide d'achat IA - back creation bdd
+
+Requirement extraction summary:
+- Frontend must render AI-generated buying guides from persisted data
+- Desktop and mobile layouts must follow the approved mockups
+- Guide content includes text, media, KWREF context, language, and content owner
+- A bottom link must target the associated KWREF in the same tab
+- Automatic keyword linking toward KWREF entities is a feasibility study and may be deferred
+
+Generated artifacts:
+- jira/tickets_out/FS-2443/FS-2443_critical.feature
+- jira/tickets_out/FS-2443/FS-2443_boundary.feature
+- jira/tickets_out/FS-2443/FS-2443-subtasks.md
+
+Scenario counts:
+- Critical/smoke scenarios: 7
+- Boundary scenarios: 7
+- Total scenarios: 14
+
+Workflow actions:
+- Parsed the live Jira issue instead of relying on the empty local stub
+- Rebuilt the archived ticket content with structured fields
+- Archived the processed ticket to jira/tickets_archive/FS-2443
+- Removed the processed input stub from jira/tickets_in/
+
+Notes:
+- Automatic keyword linking was documented as non-blocking for the current lot
+- No Jira sub-tasks were created automatically; this run generated the local test artifacts only

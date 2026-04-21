@@ -1,0 +1,77 @@
+Contexte : 
+Lors du kick off du 21/01/26 sur le projet Guide d’achat X CEL, en présence de Corentin, YannR, Séb, Guillaume, Djamel et Matti, nous avons validé le fait que nous allons supprimer les blocs guides d’achat et CELv0 et CEL v1 présent sur les TR KWREF.
+
+Par la suite nous allons créer des nouveaux blocs pour lier les nouveaux guides d’achat générés par IA, cf ces tickets : 
+
+FS-2442: Guide d'achat IA - back création bdd
+En attente recette
+ 
+
+FS-2443: Guide d'achat IA - front
+EN_COURS
+ 
+
+FS-2444: CEL IA - back/front
+À faire
+ 
+
+https://virtual-expo.atlassian.net/browse/FS-2445Can't find link 
+
+Attention les guides d’achat historiques hébergés sur Wordpress ne seront pas supprimés mais migrer vers le 3w du Salon avec ce ticket : FS-2447: Guide d'achat historique : migration Wordpress vers Salon
+À faire
+ 
+
+Spéc : 
+Partie 1 - bloc guide d’achat
+
+L’objectif de ce ticket est de supprimer le bloc “besoin d’aide pour choisir” qui pointe vers les guides d’achat historiques. Ces blocs sont présents sur certains KWREF.
+
+Par exemple : Pompe à eau, Pompe pour eaux claires - Tous les fabricants industriels 
+
+image-20260121-150827.png
+ 
+
+ 
+
+Partie 2 - bloc CEL v0
+
+Ce bloc existe en bas des pages KWREF, exemple : Capteur de pression, Sonde de pression - Tous les fabricants industriels 
+
+image-20260122-141847.png
+Il s’agit de supprimer ce bloc.
+
+ 
+
+Partie 3 - bloc CEL v1
+
+Ce bloc existe uniquement sur Archi EN pour 3000 KWRF.
+
+Voici tous les KWREF qui ont un CEL : CEL IA  16/10/2024
+ 
+
+Ticket de dév en lien avec ces blocs :
+
+FS-1509: SALON/FRONT - Conseil en ligne (CEL) - Lot 1 : IA sur échantillon page KWREF
+À livrer
+ 
+
+FS-1146: SALON/BACK- Conseil en ligne (CEL) - Lot 1 : IA sur échantillon page KWREF 
+À livrer
+ 
+
+→ Il s’agit de supprimer ces blocs sur tous les CEL concernés.
+
+ 
+
+ 
+
+Partie 4 - déplacer lien à coté du H1 côté serveur
+
+Avec la suppression du bloc “besoin d’aide pour choisir”, il n’existera plus qu’un seul lien salon qui pointe vers les guides d’achat historiques hébergés sur Wordpress.
+
+Ce lien restant est celui présent à côté du H1. Attention, ce lien est en JavaScript.
+
+image-20260123-090548.png
+ 
+
+→  Il a été validé avec Guillaume de déplacer ce lien côté serveur afin de garder des liens en dur entre le salon et les guides d’achat historiques.
