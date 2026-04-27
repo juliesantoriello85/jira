@@ -1,4 +1,0 @@
-interface:
-  display_name: "Gherkin Subtask Creator"
-  short_description: "Generate Gherkin ticket subtasks"
-  default_prompt: "Use $gherkin-subtask-creator to turn a Jira ticket into feature files and a single compact `jira/tickets_out/[TICKET-ID]/[TICKET-ID]-subtasks.md` handoff document, with all generated artifacts grouped inside the matching ticket folder."

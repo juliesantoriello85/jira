@@ -1,0 +1,51 @@
+2026-04-27 15:00:00 - Process started for ticket BOP-835
+Status: COMPLETED
+
+Input source:
+- jira/tickets_in/BOP-835 (local stub containing only the Jira URL)
+- Jira issue BOP-835 fetched from Atlassian after authentication
+
+Fetched Jira metadata:
+- Summary: [BOS] Afficher ou masquer la carte de repartition de mes distributeurs
+- Type: Story
+- Priority: Medium
+- Status: EN_COURS
+- Parent: BOP-816 - [BOS] Back-Office societe Lot 1 (MVP)
+
+Requirement extraction summary:
+- A manufacturer must be able to choose whether the distributor distribution map is shown
+- When the map is shown, it must display the distributor network
+- Hovering a distributor marker must show the distributor name, postal address, and country
+- The map must also display the head office
+- China clients are an explicit exception where the map must not be displayed
+
+Generated artifacts:
+- jira/tickets_out/BOP-835/BOP-835_critical.feature
+- jira/tickets_out/BOP-835/BOP-835_boundary.feature
+- jira/tickets_out/BOP-835/BOP-835_regression.feature
+- jira/tickets_out/BOP-835/BOP-835-acceptance-criteria.md
+
+Scenario counts:
+- Critical/smoke scenarios: 3
+- Boundary scenarios: 2
+- Regression scenarios: 1
+- Total scenarios: 6
+
+Warnings and deferred scope:
+- The ticket references a study link for the map behavior, but no additional implementation rules were pulled into the generated scenarios
+- The generated scenarios stay limited to the explicit visibility and content rules present in the Jira description
+
+2026-04-27 15:20:00 - Jira acceptance criteria import completed
+Import target:
+- Parent Jira ticket: BOP-835
+
+Created Jira issues:
+- BOP-835-1 -> BOP-1085
+- BOP-835-2 -> BOP-1086
+- BOP-835-3 -> BOP-1087
+- BOP-835-4 -> BOP-1088
+- BOP-835-5 -> BOP-1089
+- BOP-835-6 -> BOP-1090
+
+Skipped duplicates:
+- None

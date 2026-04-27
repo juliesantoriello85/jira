@@ -1,24 +1,24 @@
 ---
-name: gherkin-subtask-creator
-description: Generate Gherkin feature files and local subtask tracking documents from Jira tickets. Use when Codex needs to read ticket requirements, create scenario coverage in `jira/tickets_out/[TICKET-ID]/`, categorize scenarios by tags such as `@critical`, `@smoke`, `@boundary`, and `@regression`, and archive the processed ticket input.
+name: gherkin-acceptance-criteria-creator
+description: Generate Gherkin feature files and local acceptance-criteria tracking documents from Jira tickets. Use when Codex needs to read ticket requirements, create scenario coverage in `jira/tickets_out/[TICKET-ID]/`, categorize scenarios by tags such as `@critical`, `@smoke`, `@boundary`, and `@regression`, write the Jira-facing acceptance criteria in French, and archive the processed ticket input.
 ---
 
-# Gherkin Subtask Creator
+# Gherkin Acceptance Criteria Creator
 
-Generate Gherkin scenarios and local subtask tracking artifacts from Jira ticket inputs.
+Generate Gherkin scenarios and local acceptance-criteria tracking artifacts from Jira ticket inputs.
 
 ## Required First Step
 
 - Read [context.md](../context.md) before every run.
 - Treat [context.md](../context.md) as the shared source of truth for the `jira/` workspace layout and cross-skill workflow.
-- Respect the ownership split: this workflow creates `jira/tickets_out/[TICKET-ID]/[TICKET-ID]-subtasks.md`, and the Jira import workflow reuses that same file.
+- Respect the ownership split: this workflow creates `jira/tickets_out/[TICKET-ID]/[TICKET-ID]-acceptance-criteria.md`, and the Jira import workflow reuses that same file.
 
 ## Shared Workspace Folders
 
 This skill works against the shared `jira/` workspace:
 
 - `jira/tickets_in/` for ticket inputs
-- `jira/tickets_out/[TICKET-ID]/` for generated feature files, subtask summaries, and processing logs for one processed ticket
+- `jira/tickets_out/[TICKET-ID]/` for generated feature files, acceptance-criteria summaries, and processing logs for one processed ticket
 - `jira/tickets_archive/` for processed ticket inputs
 
 ## Input Expectations
@@ -44,18 +44,25 @@ Generate, as needed, inside that folder:
 - `[TICKET-ID]_boundary.feature`
 - `[TICKET-ID]_smoke.feature`
 - `[TICKET-ID]_regression.feature`
-- `[TICKET-ID]-subtasks.md`
+- `[TICKET-ID]-acceptance-criteria.md`
 - `[TICKET-ID]-processing.log`
 
-Do not generate duplicate variants of `[TICKET-ID]-subtasks.md`.
+Do not generate duplicate variants of `[TICKET-ID]-acceptance-criteria.md`.
 If the file already exists for the current ticket and this run is refining the same generated coverage, update it in place.
 Do not scatter files for the same ticket directly under `jira/tickets_out/`; keep them grouped in the matching subfolder.
+Do not rename or rewrite historical `-subtasks.md` artifacts that belong to previously processed tickets.
 
 ## Scenario Rules
 
 - Create focused, independent Gherkin scenarios.
 - Use valid `Given / When / Then` syntax.
-- Create one local subtask row per scenario.
+- Keep the step keywords in English: `Given`, `When`, `Then`, `And`.
+- Write the step content in French.
+- Assertions must describe the expected outcome in French, not in English.
+- Do not mix English assertions with French acceptance criteria in the same scenario.
+- Create one local acceptance-criteria row per scenario.
+- The acceptance-criteria summary used for Jira must be written in French.
+- Do not translate the Jira-facing French criterion back into English during later imports.
 - Tag conservatively:
   - `@smoke` for quick sanity coverage
   - `@critical` for core release behavior
@@ -70,12 +77,12 @@ Do not scatter files for the same ticket directly under `jira/tickets_out/`; kee
 - Keep file names prefixed with the ticket id for traceability.
 - Store all generated files for one ticket together under `jira/tickets_out/[TICKET-ID]/`.
 
-## Subtask Tracking Document
+## Acceptance Criteria Tracking Document
 
-Use `jira/tickets_out/[TICKET-ID]/[TICKET-ID]-subtasks.md` to capture:
+Use `jira/tickets_out/[TICKET-ID]/[TICKET-ID]-acceptance-criteria.md` to capture:
 
-- subtask ids such as `FS-2443-1`
-- scenario summaries
+- acceptance-criteria ids such as `FS-2443-1`
+- French acceptance-criteria summaries intended for Jira
 - tags
 - source feature files
 - priorities
@@ -86,7 +93,7 @@ Prefer this structure:
 
 1. Title
 2. Short overview limited to a few lines
-3. One canonical `Sub-Tasks Summary` table
+3. One canonical `Acceptance Criteria Summary` table
 4. Optional `Imported Jira Issues` section or added Jira key column after import
 
 Do not add large narrative sections such as tag breakdowns, feature summaries, execution strategy, dependency essays, approvals, or appendices unless the user explicitly asks for a human-readable report.
@@ -119,10 +126,10 @@ Do not reprocess archived tickets unless the user explicitly asks for it.
 
 When the user wants the full flow with Jira import after generation:
 
-1. Generate the feature files and `[TICKET-ID]-subtasks.md` once.
+1. Generate the feature files and `[TICKET-ID]-acceptance-criteria.md` once.
 2. Use that existing markdown file as the sole source for the import step.
-3. Do not regenerate the subtask markdown after Jira keys are created; update the same file in place if traceability needs to be added.
+3. Do not regenerate the acceptance-criteria markdown after Jira keys are created; update the same file in place if traceability needs to be added.
 
 ## Related Files
 
-- The generated `jira/tickets_out/[TICKET-ID]/[TICKET-ID]-subtasks.md` files can later be consumed by the sibling `jira-import-subtasks` skill.
+- The generated `jira/tickets_out/[TICKET-ID]/[TICKET-ID]-acceptance-criteria.md` files can later be consumed by the sibling `jira-import-acceptance-criteria` skill.

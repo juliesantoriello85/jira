@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gherkin Acceptance Criteria Creator"
+  short_description: "Generate French Jira acceptance criteria from Gherkin coverage"
+  default_prompt: "Use $gherkin-acceptance-criteria-creator to turn a Jira ticket into feature files and a single compact `jira/tickets_out/[TICKET-ID]/[TICKET-ID]-acceptance-criteria.md` handoff document, with French acceptance-criteria summaries ready for Jira and all generated artifacts grouped inside the matching ticket folder."

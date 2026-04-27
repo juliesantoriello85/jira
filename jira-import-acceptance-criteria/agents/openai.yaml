@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jira Import Acceptance Criteria"
+  short_description: "Import French acceptance criteria into Jira without duplicates"
+  default_prompt: "Use $jira-import-acceptance-criteria to reuse the existing `jira/tickets_out/[TICKET-ID]/[TICKET-ID]-acceptance-criteria.md`, create only missing Jira acceptance criteria, keep the Jira summaries in French, and update that same local file in place with created Jira keys."
