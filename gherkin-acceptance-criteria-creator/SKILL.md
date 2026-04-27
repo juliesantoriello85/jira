@@ -31,6 +31,8 @@ This skill works against the shared `jira/` workspace:
   - priority
   - additional notes, constraints, and linked scope
 - If the local ticket file is only a URL or otherwise incomplete, use Jira as the authoritative source when authentication is available.
+- If Jira already contains acceptance criteria child issues for the ticket, reuse their French wording as anchors for the local handoff document.
+- Do not stop at the already-existing Jira acceptance criteria when they cover only part of the QA scope.
 
 ## Output Artifacts
 
@@ -63,6 +65,11 @@ Do not rename or rewrite historical `-subtasks.md` artifacts that belong to prev
 - Create one local acceptance-criteria row per scenario.
 - The acceptance-criteria summary used for Jira must be written in French.
 - Do not translate the Jira-facing French criterion back into English during later imports.
+- When a ticket already has Jira acceptance criteria, preserve their intent and wording where relevant, but expand the local suite into a fuller QA-oriented test set.
+- In that case, explicitly look for missing boundary and regression coverage before finalizing the ticket outputs.
+- Add boundary scenarios when the ticket implies behavior for missing data, empty values, partial inputs, unsupported states, or other edge conditions.
+- Add regression scenarios when the ticket implies update logic, synchronization, denormalization, replay/idempotency, payload stability, or a risk of breaking existing fields or behavior.
+- If the existing Jira acceptance criteria are already exhaustive, keep the same scope; otherwise extend them with the missing QA scenarios locally.
 - Tag conservatively:
   - `@smoke` for quick sanity coverage
   - `@critical` for core release behavior
@@ -111,6 +118,7 @@ Use `jira/tickets_out/[TICKET-ID]/[TICKET-ID]-processing.log` to document:
 
 Keep the log concise and append-only.
 Record what changed in this run instead of copying long ticket summaries that already exist elsewhere.
+- If the local suite was expanded beyond the existing Jira acceptance criteria, log that the QA-oriented scope was widened and summarize the added boundary/regression themes.
 
 ## Archive Workflow
 

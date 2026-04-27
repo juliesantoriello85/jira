@@ -1,0 +1,58 @@
+2026-04-27 15:40:00 - Process started for ticket BSHOP-3733
+Status: COMPLETED
+
+Input source:
+- jira/tickets_in/BSHOP-3733 (local stub containing only the Jira URL)
+- Jira issue BSHOP-3733 fetched from Atlassian after authentication
+
+Fetched Jira metadata:
+- Summary: [SHOP-RELATED-**] Ajout du companyId de la marque et du MPN dans les donnees related-product
+- Type: Story
+- Priority: Medium
+- Status: A faire
+- Parent: BSHOP-2868 - Bloc Reco
+
+Requirement extraction summary:
+- The related-product payload must expose the brand companyId denormalized from BRAND_**.FT_Brand
+- The related-product consolidation must also add the MPN coming from DJUST variant data
+- The front must consume brand logo and MPN directly from related-product data without extra API calls
+- The implementation must be done in SHOP-RELATED-BATCH ProductJob during data consolidation
+- The denormalized fields must be updated when their source value changes
+
+Generated artifacts:
+- jira/tickets_out/BSHOP-3733/BSHOP-3733_critical.feature
+- jira/tickets_out/BSHOP-3733/BSHOP-3733_boundary.feature
+- jira/tickets_out/BSHOP-3733/BSHOP-3733_regression.feature
+- jira/tickets_out/BSHOP-3733/BSHOP-3733-acceptance-criteria.md
+
+Scenario counts:
+- Critical/smoke scenarios: 4
+- Boundary scenarios: 2
+- Regression scenarios: 4
+- Total scenarios: 10
+
+Warnings and deferred scope:
+- Existing Jira child acceptance criteria were used as wording anchors to keep the local handoff aligned with the ticket history
+
+2026-04-27 16:05:00 - QA-oriented scenario expansion completed
+Scope added:
+- Boundary coverage for missing companyId and missing MPN source data
+- Regression coverage for partial field updates, payload stability, and idempotent batch replay
+
+2026-04-27 16:20:00 - Jira acceptance criteria import completed
+Import target:
+- Parent Jira ticket: BSHOP-3733
+
+Created Jira issues:
+- BSHOP-3733-6 -> BSHOP-4087
+- BSHOP-3733-7 -> BSHOP-4088
+- BSHOP-3733-8 -> BSHOP-4089
+- BSHOP-3733-9 -> BSHOP-4090
+- BSHOP-3733-10 -> BSHOP-4091
+
+Skipped duplicates:
+- BSHOP-3733-1 -> BSHOP-3734
+- BSHOP-3733-2 -> BSHOP-3738
+- BSHOP-3733-3 -> BSHOP-3735
+- BSHOP-3733-4 -> BSHOP-3739
+- BSHOP-3733-5 -> BSHOP-3740

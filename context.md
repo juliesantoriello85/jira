@@ -55,6 +55,9 @@ The `jira-import-acceptance-criteria` skill owns step 5.
 - Prefer Jira as the source of truth when the local ticket input is incomplete.
 - Do not invent requirements that are not supported by the ticket or the generated artifacts.
 - Jira-facing acceptance criteria must stay in French when they are imported as Jira child issues.
+- If a Jira ticket already has acceptance criteria child issues, treat them as a baseline wording source, not as the final test scope.
+- When existing Jira acceptance criteria already cover only the happy path or a partial scope, expand the local generated suite with relevant QA-oriented boundary and regression scenarios.
+- Prefer adding missing resilience, update-behavior, and non-regression checks when they are strongly implied by the ticket design, data flow, or linked implementation notes.
 - Do not create duplicate Jira acceptance criteria if matching child issues already exist.
 - Prefer partial success with clear logging over silent failure.
 
@@ -72,6 +75,7 @@ Whenever a workflow updates ticket outputs, keep traceability current:
 - Treat `jira/tickets_out/[TICKET-ID]/[TICKET-ID]-acceptance-criteria.md` as the handoff artifact between the two workflows.
 - Keep the handoff markdown compact: a short overview, one canonical summary table, and optional import results only.
 - Do not duplicate scenario catalogs, tag breakdowns, test strategy, or long narrative summaries inside `-acceptance-criteria.md` when the same information already exists in the `.feature` files or processing log.
+- Even when the handoff markdown stays compact, the generated `.feature` files should still include fuller QA-oriented coverage when the ticket context justifies it.
 - During Jira import, read the referenced `.feature` file only for rows that still need Jira creation and only to extract the matching scenario body.
 - Keep `-processing.log` append-only and concise; log deltas, results, and blockers rather than restating the full ticket content on every step.
 
