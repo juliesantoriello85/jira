@@ -2,6 +2,8 @@
 
 This workspace focuses on generating and importing Jira acceptance criteria instead of generic subtasks.
 
+For detailed workflow rules and skill boundaries, see `context.md`; that file is the source of truth.
+
 ## Main Skills
 
 - `gherkin-acceptance-criteria-creator`: reads a ticket, generates Gherkin coverage, and writes one handoff file at `jira/tickets_out/[TICKET-ID]/[TICKET-ID]-acceptance-criteria.md`
