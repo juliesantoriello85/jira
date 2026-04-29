@@ -1,0 +1,16 @@
+2026-04-28 - Generated local acceptance criteria for BSHOP-3857.
+- Input source: jira/tickets_in/BSHOP-3857 containing Jira URL https://virtual-expo.atlassian.net/browse/BSHOP-3857.
+- Jira source read: BSHOP-3857 "[SHOP-GATEWAY-BATCH] Logs", priority Medium, status EN_COURS.
+- Existing Jira child acceptance criteria: none found with parent = BSHOP-3857 or text reference to BSHOP-3857.
+- Generated files: BSHOP-3857_critical.feature, BSHOP-3857_boundary.feature, BSHOP-3857_regression.feature, BSHOP-3857-acceptance-criteria.md.
+- Scenario counts: 5 critical, 3 boundary, 3 regression, 11 total.
+- Scope notes: coverage focuses on structured/correlable logs, full text candidates, Similarity Prompt, Vision, EAN propagation, skipped image handling, timeouts, WARNING/ERROR levels, and log-format stability.
+- Blockers: none.
+
+2026-04-28 - Imported acceptance criteria into Jira.
+- Parent Jira ticket: BSHOP-3857.
+- Requested rows: 11.
+- Existing duplicates skipped: none.
+- Created Jira keys: BSHOP-4097, BSHOP-4099, BSHOP-4100, BSHOP-4098, BSHOP-4101, BSHOP-4102, BSHOP-4103, BSHOP-4104, BSHOP-4105, BSHOP-4106, BSHOP-4107.
+- Updated local handoff file with created Jira keys.
+- Partial failures: none.
